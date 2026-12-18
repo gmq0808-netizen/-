@@ -338,8 +338,10 @@ extension AppControllerProxies on AppController {
     // Prefer an auto-select (url-test/fallback) member for self-healing.
     final auto = matched.all.where((proxy) {
       final t = proxy.type.toLowerCase();
-      return t.contains('urltest') || t.contains('url-test') ||
-          t.contains('fallback') || proxy.name.contains('自动');
+      return t.contains('urltest') ||
+          t.contains('url-test') ||
+          t.contains('fallback') ||
+          proxy.name.contains('自动');
     }).firstOrNull;
     if (auto != null && matched.type == GroupType.Selector) {
       try {
@@ -355,5 +357,102 @@ extension AppControllerProxies on AppController {
   void updateMode() {
     final mode = _ref.read(patchClashConfigProvider).mode;
     changeMode(Mode.values[(mode.index + 1) % Mode.values.length]);
+  }
+
+  /// Start periodic auto-fastest checks (every 10 minutes) plus an
+  /// initial delayed run after launch. Safe to call repeatedly.
+  void startAutoSelectFastest() {
+    _autoFastestTimer?.cancel();
+    _autoFastestTimer = Timer.periodic(const Duration(minutes: 10), (_) {
+      unawaited(autoSelectFastestNode(reason: 'periodic'));
+    });
+    Timer(const Duration(seconds: 8), () {
+      unawaited(autoSelectFastestNode(reason: 'startup'));
+    });
+  }
+
+  /// Debounced trigger, e.g. after a network change.
+  void scheduleAutoSelectFastest() {
+    _autoFastestDebounceTimer?.cancel();
+    _autoFastestDebounceTimer = Timer(const Duration(seconds: 3), () {
+      unawaited(autoSelectFastestNode(reason: 'network'));
+    });
+  }
+
+  /// Test delays of the current selector group's nodes and switch to
+  /// the fastest available one. Skips url-test/fallback/load-balance
+  /// groups (already automatic), keeps the current node when all
+  /// tests fail, and only switches when the candidate is faster by
+  /// at least 50ms and 20% to avoid flapping.
+  Future<void> autoSelectFastestNode({String reason = 'manual'}) async {
+    if (_isAutoFastestRunning) return;
+    if (!_ref.read(appSettingProvider).autoSelectFastestNode) return;
+    final groups = _ref.read(groupsProvider);
+    if (groups.isEmpty) return;
+    final mode = _ref.read(patchClashConfigProvider).mode;
+    if (mode == Mode.direct) return;
+    final groupName = mode == Mode.global
+        ? GroupName.GLOBAL.name
+        : getCurrentGroupName();
+    if (groupName == null || groupName.isEmpty) return;
+    final group = groups.getGroup(groupName);
+    if (group == null || group.type != GroupType.Selector) return;
+    final groupNames = groups.map((g) => g.name).toSet();
+    final candidates = group.all.where((proxy) {
+      final name = proxy.name.toUpperCase();
+      return name != 'REJECT' &&
+          name != 'REJECT-DROP' &&
+          name != 'PASS' &&
+          proxy.type.toUpperCase() != 'REMATCH' &&
+          !groupNames.contains(proxy.name);
+    }).toList();
+    if (candidates.length < 2) return;
+    _isAutoFastestRunning = true;
+    try {
+      final testUrl = getRealTestUrl(
+        (group.testUrl ?? '').isNotEmpty
+            ? group.testUrl
+            : _ref.read(appSettingProvider).testUrl,
+      );
+      final delays = await clashCore.getDelays([
+        for (final proxy in candidates) (name: proxy.name, url: testUrl),
+      ], concurrency: globalState.config.proxiesStyle.concurrencyLimit);
+      for (final delay in delays) {
+        setDelay(delay);
+      }
+      addSortNum();
+      final available = delays.where((d) => (d.value ?? -1) > 0).toList()
+        ..sort((a, b) => (a.value ?? 0).compareTo(b.value ?? 0));
+      if (available.isEmpty) {
+        commonPrint.log(
+          'Auto fastest ($reason): all delay tests failed, keep current',
+        );
+        return;
+      }
+      final best = available.first;
+      final currentName = group.realNow;
+      if (best.name == currentName) return;
+      final currentDelay = delays
+          .where((d) => d.name == currentName)
+          .map((d) => d.value)
+          .firstOrNull;
+      if (currentDelay != null && currentDelay > 0) {
+        final margin = currentDelay * 0.2 > 50 ? currentDelay * 0.2 : 50;
+        if ((best.value ?? 0) >= currentDelay - margin) return;
+      }
+      await changeProxy(groupName: groupName, proxyName: best.name);
+      updateCurrentSelectedMap(groupName, best.name);
+      commonPrint.log(
+        'Auto fastest ($reason): $currentName -> ${best.name} (${best.value}ms)',
+      );
+      final context = globalState.navigatorKey.currentContext;
+      if (context != null && context.mounted) {
+        context.showSnackBar('已自动切换到最快节点：${best.name}（${best.value}ms）');
+      }
+    } catch (e) {
+      commonPrint.warn('Auto fastest ($reason) failed: $e');
+    } finally {
+      _isAutoFastestRunning = false;
+    }
   }
 }

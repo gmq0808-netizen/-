@@ -56,6 +56,34 @@ void showOutboundModeSheet(BuildContext context) {
                 ],
               ),
               ...generateSection(
+                title: '自动选择',
+                items: [
+                  ListItem(
+                    leading: const AppIcon(Icons.speed_rounded),
+                    title: const Text('自动选择最快节点'),
+                    subtitle: const Text('启动、网络切换及每10分钟测速，自动切到延迟最低的节点'),
+                    trailing: Switch(
+                      value: ref.watch(
+                        appSettingProvider.select(
+                          (s) => s.autoSelectFastestNode,
+                        ),
+                      ),
+                      onChanged: (value) {
+                        ref
+                            .read(appSettingProvider.notifier)
+                            .updateState(
+                              (state) =>
+                                  state.copyWith(autoSelectFastestNode: value),
+                            );
+                        if (value) {
+                          globalState.appController.scheduleAutoSelectFastest();
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              ...generateSection(
                 title: appLocalizations.outboundMode,
                 items: [
                   for (final item in Mode.values)

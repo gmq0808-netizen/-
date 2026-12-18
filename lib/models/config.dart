@@ -208,6 +208,7 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default(false) bool silentLaunch,
     @Default(false) bool smartDelayLaunch,
     @Default(false) bool autoRun,
+    @Default(true) bool autoSelectFastestNode,
     @Default(true) bool openLogs,
     @Default(true) bool closeConnections,
     @Default(true) bool logAiSearch,

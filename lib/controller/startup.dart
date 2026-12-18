@@ -218,6 +218,7 @@ extension AppControllerStartup on AppController {
     });
     unawaited(autoCheckUpdate());
     _startConnectivityWatch();
+    startAutoSelectFastest();
     _checkSubscriptionExpiry();
 
     final isWindowVisible = await window?.isVisible ?? false;
@@ -393,6 +394,7 @@ extension AppControllerStartup on AppController {
       commonPrint.log('Network changed: $results, refreshing groups');
       unawaited(updateGroups());
       addCheckIpNumDebounce();
+      scheduleAutoSelectFastest();
     }, onError: (_) {});
   }
 

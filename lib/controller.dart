@@ -104,6 +104,9 @@ class AppController {
   bool _isAutoBackupRunning = false;
   bool _isAutoBackupSuppressed = false;
   bool _autoStartPending = false;
+  Timer? _autoFastestTimer;
+  Timer? _autoFastestDebounceTimer;
+  bool _isAutoFastestRunning = false;
   String? _rolledBackFrom;
   DateTime _lastModeChangeTime = DateTime.fromMillisecondsSinceEpoch(0);
   Mode? _appliedMode;
