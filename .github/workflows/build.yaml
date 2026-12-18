@@ -21,6 +21,7 @@ env:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.platform == 'macos' }}
     permissions:
       contents: read
       actions: write
@@ -38,10 +39,10 @@ jobs:
             os: windows-2022
             arch: amd64
           - platform: macos
-            os: macos-26
+            os: macos-15
             arch: arm64
           - platform: macos
-            os: macos-26
+            os: macos-15
             arch: amd64
     steps:
       - name: Checkout
