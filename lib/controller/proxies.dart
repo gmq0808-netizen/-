@@ -316,6 +316,42 @@ extension AppControllerProxies on AppController {
     addCheckIpNumDebounce();
   }
 
+  /// Apply a scene preset: switch mode and, when a proxy group name
+  /// matches the scene keywords, point the current group at it and
+  /// select its auto/fastest member when available.
+  /// Returns the matched group name, or null when only mode changed.
+  Future<String?> applyScenePreset(ScenePreset scene) async {
+    changeMode(scene.mode);
+    final groups = _ref.read(groupsProvider);
+    Group? matched;
+    for (final keyword in scene.groupKeywords) {
+      for (final group in groups) {
+        if (group.name.toLowerCase().contains(keyword)) {
+          matched = group;
+          break;
+        }
+      }
+      if (matched != null) break;
+    }
+    if (matched == null) return null;
+    updateCurrentGroupName(matched.name);
+    // Prefer an auto-select (url-test/fallback) member for self-healing.
+    final auto = matched.all.where((proxy) {
+      final t = proxy.type.toLowerCase();
+      return t.contains('urltest') || t.contains('url-test') ||
+          t.contains('fallback') || proxy.name.contains('自动');
+    }).firstOrNull;
+    if (auto != null && matched.type == GroupType.Selector) {
+      try {
+        await changeProxy(groupName: matched.name, proxyName: auto.name);
+        updateCurrentSelectedMap(matched.name, auto.name);
+      } catch (e) {
+        commonPrint.warn('Scene preset select failed: $e');
+      }
+    }
+    return matched.name;
+  }
+
   void updateMode() {
     final mode = _ref.read(patchClashConfigProvider).mode;
     changeMode(Mode.values[(mode.index + 1) % Mode.values.length]);

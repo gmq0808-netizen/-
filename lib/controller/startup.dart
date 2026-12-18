@@ -217,6 +217,8 @@ extension AppControllerStartup on AppController {
       autoUpdateProfiles();
     });
     unawaited(autoCheckUpdate());
+    _startConnectivityWatch();
+    _checkSubscriptionExpiry();
 
     final isWindowVisible = await window?.isVisible ?? false;
     if (isWindowVisible) {
@@ -367,6 +369,54 @@ extension AppControllerStartup on AppController {
     }
     if (!_autoStartPending || globalState.isExiting) return;
     await _autoStart();
+  }
+
+  static StreamSubscription<List<ConnectivityResult>>?
+  _connectivitySubscription;
+  static List<ConnectivityResult> _lastConnectivity = const [];
+
+  /// Self-healing: when the network type changes (Wi-Fi <-> mobile,
+  /// reconnect after drop), refresh proxy groups and IP check so the
+  /// core re-evaluates nodes instead of staying on a dead path.
+  void _startConnectivityWatch() {
+    _connectivitySubscription?.cancel();
+    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((
+      results,
+    ) {
+      final changed =
+          results.length != _lastConnectivity.length ||
+          !results.every(_lastConnectivity.contains);
+      _lastConnectivity = results;
+      if (!changed) return;
+      final online = results.any((r) => r != ConnectivityResult.none);
+      if (!online) return;
+      commonPrint.log('Network changed: $results, refreshing groups');
+      unawaited(updateGroups());
+      addCheckIpNumDebounce();
+    }, onError: (_) {});
+  }
+
+  /// Warn once per launch when the current subscription expires
+  /// within 3 days or is already expired.
+  void _checkSubscriptionExpiry() {
+    try {
+      final profile = _ref.read(currentProfileProvider);
+      final info = profile?.subscriptionInfo;
+      if (profile == null || info == null || info.expire <= 0) return;
+      final expireMs = info.expire * 1000;
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+      final daysLeft = (expireMs - nowMs) / Duration.millisecondsPerDay;
+      if (daysLeft > 3) return;
+      final context = globalState.navigatorKey.currentContext;
+      if (context == null || !context.mounted) return;
+      context.showSnackBar(
+        daysLeft < 0
+            ? '订阅「${profile.label ?? '当前订阅'}」已到期，请及时续费或更换订阅'
+            : '订阅「${profile.label ?? '当前订阅'}」将在 ${daysLeft.ceil()} 天后到期',
+      );
+    } catch (e) {
+      commonPrint.warn('Subscription expiry check failed: $e');
+    }
   }
 
   Future<bool> _hasNetwork() async {

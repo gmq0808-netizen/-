@@ -21,9 +21,42 @@ void showOutboundModeSheet(BuildContext context) {
             final currentMode = ref.watch(
               patchClashConfigProvider.select((state) => state.mode),
             );
-            return generateListView(
-              shrinkWrap: true,
-              generateSection(
+            return generateListView(shrinkWrap: true, [
+              ...generateSection(
+                title: '场景预设',
+                items: [
+                  for (final scene in ScenePreset.values)
+                    ListItem(
+                      leading: AppIcon(switch (scene) {
+                        ScenePreset.daily => Icons.home_rounded,
+                        ScenePreset.streaming => Icons.movie_rounded,
+                        ScenePreset.gaming => Icons.sports_esports_rounded,
+                        ScenePreset.ai => Icons.smart_toy_rounded,
+                      }),
+                      title: Text(scene.label),
+                      subtitle: Text(switch (scene) {
+                        ScenePreset.daily => '规则模式 · 自动选节点',
+                        ScenePreset.streaming => '规则模式 · 匹配流媒体分组',
+                        ScenePreset.gaming => '全局模式 · 匹配游戏分组',
+                        ScenePreset.ai => '规则模式 · 匹配 AI 分组',
+                      }),
+                      onTap: () async {
+                        final matched = await globalState.appController
+                            .applyScenePreset(scene);
+                        if (context.mounted) {
+                          context.showSnackBar(
+                            matched == null
+                                ? '已切换到${scene.label}（未找到对应分组，仅切换模式）'
+                                : '已切换到${scene.label} · $matched',
+                          );
+                          Navigator.of(context).pop();
+                        }
+                      },
+                    ),
+                ],
+              ),
+              ...generateSection(
+                title: appLocalizations.outboundMode,
                 items: [
                   for (final item in Mode.values)
                     ListItem(
@@ -58,7 +91,7 @@ void showOutboundModeSheet(BuildContext context) {
                     ),
                 ],
               ),
-            );
+            ]);
           },
         ),
         title: appLocalizations.outboundMode,

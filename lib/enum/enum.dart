@@ -83,6 +83,34 @@ extension UsedProxyExtension on UsedProxy {
 
 enum Mode { rule, global, direct }
 
+/// Nexora scene presets: one-tap mode + proxy-group matching.
+enum ScenePreset { daily, streaming, gaming, ai }
+
+extension ScenePresetExt on ScenePreset {
+  Mode get mode => switch (this) {
+    ScenePreset.daily => Mode.rule,
+    ScenePreset.streaming => Mode.rule,
+    ScenePreset.gaming => Mode.global,
+    ScenePreset.ai => Mode.rule,
+  };
+
+  String get label => switch (this) {
+    ScenePreset.daily => '日常上网',
+    ScenePreset.streaming => '流媒体',
+    ScenePreset.gaming => '游戏加速',
+    ScenePreset.ai => 'AI 工具',
+  };
+
+  List<String> get groupKeywords => switch (this) {
+    ScenePreset.daily => ['自动', 'auto', '节点选择', 'proxy', 'select'],
+    ScenePreset.streaming => [
+      '流媒体', 'netflix', 'disney', 'youtube', 'media', '解锁', 'streaming',
+    ],
+    ScenePreset.gaming => ['游戏', 'game', 'gaming'],
+    ScenePreset.ai => ['ai', 'chatgpt', 'openai', 'claude', 'gemini', '智能'],
+  };
+}
+
 enum IpClickBehavior { privacyProtection, manualRefresh, switchDomestic }
 
 enum TrayClickBehavior { showPanel, showMenu }
