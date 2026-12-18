@@ -358,7 +358,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: unsigned-bettbox-${{ matrix.arch }}${{ matrix.compatible == true && '-compatible' || '' }}${{ matrix.standard == true && '-standard' || '' }}
-          path: build/windows/${{ matrix.arch == 'arm64' && 'arm64' || 'x64' }}/runner/Release/Bettbox.exe
+          path: build/windows/${{ matrix.arch == 'arm64' && 'arm64' || 'x64' }}/runner/Release/Nexora.exe
           if-no-files-found: error
           retention-days: 1
 
@@ -397,7 +397,7 @@ jobs:
           if ('${{ matrix.compatible }}' -eq 'true') { $descParts += 'compatible' }
           if ('${{ matrix.standard }}' -eq 'true') { $descParts += 'standard' }
           $desc = $descParts -join '-'
-          $installer = (Resolve-Path "dist/Bettbox-*-windows-$desc-setup.exe").Path
+          $installer = (Resolve-Path "dist/Nexora-*-windows-$desc-setup.exe").Path
           echo "INSTALLER_PATH=$installer" | Out-File -FilePath $env:GITHUB_ENV -Append
           echo "INSTALLER_FILENAME=$(Split-Path -Leaf $installer)" | Out-File -FilePath $env:GITHUB_ENV -Append
 
