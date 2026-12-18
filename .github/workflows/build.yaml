@@ -37,6 +37,12 @@ jobs:
           - platform: windows
             os: windows-2022
             arch: amd64
+          - platform: macos
+            os: macos-26
+            arch: arm64
+          - platform: macos
+            os: macos-26
+            arch: amd64
     steps:
       - name: Checkout
         uses: actions/checkout@v6
