@@ -1,0 +1,4 @@
+# ninja log v5
+0	198	1797557352182873894	CMakeFiles/core.dir/jni_helper.cpp.o	9705263836e44b41
+2	293	1797557352275334747	CMakeFiles/core.dir/core.cpp.o	21862612fd3950ec
+293	584	1797557352565301068	/home/hatch/workspace/projects/nexora/build/core/intermediates/cxx/RelWithDebInfo/1j5a322r/obj/armeabi-v7a/libcore.so	d41f99f38a4f0dc9

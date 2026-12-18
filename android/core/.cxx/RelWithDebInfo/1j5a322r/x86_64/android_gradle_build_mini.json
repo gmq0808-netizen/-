@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/home/hatch/workspace/projects/nexora/android/core/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/hatch/workspace/tools/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/hatch/workspace/projects/nexora/android/core/.cxx/RelWithDebInfo/1j5a322r/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/hatch/workspace/tools/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/hatch/workspace/projects/nexora/android/core/.cxx/RelWithDebInfo/1j5a322r/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "core::@6890427a1f51a3e7e1df": {
+      "artifactName": "core",
+      "abi": "x86_64",
+      "output": "/home/hatch/workspace/projects/nexora/build/core/intermediates/cxx/RelWithDebInfo/1j5a322r/obj/x86_64/libcore.so",
+      "runtimeFiles": []
+    }
+  }
+}

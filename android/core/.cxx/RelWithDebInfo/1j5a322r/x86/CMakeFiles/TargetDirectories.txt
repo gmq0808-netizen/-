@@ -1,0 +1,3 @@
+/home/hatch/workspace/projects/nexora/android/core/.cxx/RelWithDebInfo/1j5a322r/x86/CMakeFiles/core.dir
+/home/hatch/workspace/projects/nexora/android/core/.cxx/RelWithDebInfo/1j5a322r/x86/CMakeFiles/edit_cache.dir
+/home/hatch/workspace/projects/nexora/android/core/.cxx/RelWithDebInfo/1j5a322r/x86/CMakeFiles/rebuild_cache.dir
