@@ -43,7 +43,7 @@ class AboutView extends StatelessWidget {
         title: 'Github Releases',
         icon: Icons.star,
         onTap: () =>
-            globalState.openUrl('https://github.com/appshubcc/Bettbox'),
+            globalState.openUrl('https://github.com/gmq0808-netizen/-'),
       ),
       _LinkTile(
         title: appLocalizations.checkUpdate,
@@ -52,14 +52,18 @@ class AboutView extends StatelessWidget {
         onTap: () => _checkUpdate(context),
       ),
       _LinkTile(
-        title: 'Telegram Group',
+        prefix: 'Based on',
+        title: 'Bettbox (GPL-3.0)',
         icon: Icons.forum_outlined,
-        onTap: () => globalState.openUrl('https://t.me/bettbox_chat'),
+        onTap: () =>
+            globalState.openUrl('https://github.com/appshubcc/Bettbox'),
       ),
       _LinkTile(
-        title: 'Channel',
+        title: 'License',
         icon: Icons.campaign_outlined,
-        onTap: () => globalState.openUrl('https://t.me/appshub_channel'),
+        onTap: () => globalState.openUrl(
+          'https://www.gnu.org/licenses/gpl-3.0.html',
+        ),
       ),
       _LinkTile(
         prefix: 'Forked from',

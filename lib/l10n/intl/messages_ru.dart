@@ -20,7 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ru';
 
-  static String m0(log) => "Проанализируй лог Bettbox (Mihomo): ${log}";
+  static String m0(log) => "Проанализируй лог Nexora (Mihomo): ${log}";
 
   static String m1(error) => "Ошибка автоматического бэкапа: ${error}";
 
@@ -823,7 +823,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Удалить перенаправление",
     ),
     "desc": MessageLookupByLibrary.simpleMessage(
-      "Bettbox глубоко проработан на базе мощного и гибкого ядра Mihomo и ориентирован на лучший клиентский опыт. Наше видение: Connecting Open Source and AI, Accelerating Innovation",
+      "Nexora глубоко проработан на базе мощного и гибкого ядра Mihomo и ориентирован на лучший клиентский опыт. Наше видение: Connecting Open Source and AI, Accelerating Innovation",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("Адрес назначения"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage(
@@ -1478,7 +1478,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удаётся связаться с сервером",
     ),
     "iperfFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "Если другие устройства не могут подключиться, разрешите входящие подключения для ядра Bettbox в брандмауэре.",
+      "Если другие устройства не могут подключиться, разрешите входящие подключения для ядра Nexora в брандмауэре.",
     ),
     "iperfLostPackets": m44,
     "iperfNoAddress": MessageLookupByLibrary.simpleMessage(
@@ -1504,7 +1504,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сканировать для подключения",
     ),
     "iperfScanHint": MessageLookupByLibrary.simpleMessage(
-      "Отсканируйте в Bettbox на другом устройстве, чтобы подключиться одним касанием",
+      "Отсканируйте в Nexora на другом устройстве, чтобы подключиться одним касанием",
     ),
     "iperfScanInvalid": MessageLookupByLibrary.simpleMessage(
       "Это не QR-код подключения iPerf3",
@@ -1558,7 +1558,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "key": MessageLookupByLibrary.simpleMessage("Ключ"),
     "lanFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "Устройства в локальной сети не смогут подключиться к ядру Bettbox, пока это не разрешит брандмауэр. Добавить правило, разрешающее доступ только устройствам локальной подсети? Потребуются права администратора.",
+      "Устройства в локальной сети не смогут подключиться к ядру Nexora, пока это не разрешит брандмауэр. Добавить правило, разрешающее доступ только устройствам локальной подсети? Потребуются права администратора.",
     ),
     "lanSharing": MessageLookupByLibrary.simpleMessage("Общий доступ в LAN"),
     "landingNode": MessageLookupByLibrary.simpleMessage("Выходной узел"),
@@ -1586,7 +1586,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "localBackupDesc": MessageLookupByLibrary.simpleMessage("Бэкап в файл"),
     "localFile": MessageLookupByLibrary.simpleMessage("Локальный файл"),
     "localNetworkPermissionTip": MessageLookupByLibrary.simpleMessage(
-      "Для доступа из LAN нужно разрешение «Локальная сеть». Включите его для Bettbox в настройках системы.",
+      "Для доступа из LAN нужно разрешение «Локальная сеть». Включите его для Nexora в настройках системы.",
     ),
     "localPing": MessageLookupByLibrary.simpleMessage("Локальный Ping"),
     "localPingAverage": MessageLookupByLibrary.simpleMessage("Средняя"),

@@ -20,7 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ko';
 
-  static String m0(log) => "Bettbox(Mihomo) 로그 분석: ${log}";
+  static String m0(log) => "Nexora(Mihomo) 로그 분석: ${log}";
 
   static String m1(error) => "자동 백업 실패: ${error}";
 
@@ -676,7 +676,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m15,
     "deleteTunnel": MessageLookupByLibrary.simpleMessage("포워딩 삭제"),
     "desc": MessageLookupByLibrary.simpleMessage(
-      "Bettbox는 강력하고 유연한 Mihomo 코어를 기반으로 깊이 있게 제작되어, 더 나은 클라이언트 경험을 제공하는 데 전념합니다. 우리의 비전: Connecting Open Source and AI, Accelerating Innovation",
+      "Nexora는 강력하고 유연한 Mihomo 코어를 기반으로 깊이 있게 제작되어, 더 나은 클라이언트 경험을 제공하는 데 전념합니다. 우리의 비전: Connecting Open Source and AI, Accelerating Innovation",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("목적지 주소"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage("목적지 GeoIP"),
@@ -1195,7 +1195,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "서버에 연결할 수 없습니다",
     ),
     "iperfFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "다른 기기에서 연결할 수 없다면 시스템 방화벽에서 Bettbox 코어의 수신 연결을 허용하세요.",
+      "다른 기기에서 연결할 수 없다면 시스템 방화벽에서 Nexora 코어의 수신 연결을 허용하세요.",
     ),
     "iperfLostPackets": m44,
     "iperfNoAddress": MessageLookupByLibrary.simpleMessage(
@@ -1219,7 +1219,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "iperfRunning": MessageLookupByLibrary.simpleMessage("테스트 중"),
     "iperfScan": MessageLookupByLibrary.simpleMessage("스캔하여 연결"),
     "iperfScanHint": MessageLookupByLibrary.simpleMessage(
-      "다른 기기의 Bettbox로 스캔하면 바로 연결됩니다",
+      "다른 기기의 Nexora로 스캔하면 바로 연결됩니다",
     ),
     "iperfScanInvalid": MessageLookupByLibrary.simpleMessage(
       "iPerf3 연결 QR 코드가 아닙니다",
@@ -1263,7 +1263,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "keepDockIconDesc": MessageLookupByLibrary.simpleMessage("Dock에 앱 아이콘 유지"),
     "key": MessageLookupByLibrary.simpleMessage("키"),
     "lanFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "시스템 방화벽에서 허용하기 전에는 LAN 기기가 Bettbox 코어에 연결할 수 없습니다. 로컬 서브넷 기기만 허용하는 방화벽 규칙을 추가할까요? 관리자 승인이 필요합니다.",
+      "시스템 방화벽에서 허용하기 전에는 LAN 기기가 Nexora 코어에 연결할 수 없습니다. 로컬 서브넷 기기만 허용하는 방화벽 규칙을 추가할까요? 관리자 승인이 필요합니다.",
     ),
     "lanSharing": MessageLookupByLibrary.simpleMessage("LAN 공유"),
     "landingNode": MessageLookupByLibrary.simpleMessage("랜딩 노드"),
@@ -1287,7 +1287,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "localBackupDesc": MessageLookupByLibrary.simpleMessage("로컬 파일로 데이터 백업"),
     "localFile": MessageLookupByLibrary.simpleMessage("로컬 파일"),
     "localNetworkPermissionTip": MessageLookupByLibrary.simpleMessage(
-      "LAN 허용에는 \'로컬 네트워크\' 권한이 필요합니다. 시스템 설정에서 Bettbox에 허용해 주세요.",
+      "LAN 허용에는 \'로컬 네트워크\' 권한이 필요합니다. 시스템 설정에서 Nexora에 허용해 주세요.",
     ),
     "localPing": MessageLookupByLibrary.simpleMessage("로컬 Ping"),
     "localPingAverage": MessageLookupByLibrary.simpleMessage("평균 지연"),

@@ -250,6 +250,7 @@ class ApplicationState extends ConsumerState<Application>
       }
     }
     globalState.appController.initLink();
+    unawaited(globalState.appController.checkClipboardImport());
     if (system.isAndroid) {
       unawaited(app.initShortcuts());
     }

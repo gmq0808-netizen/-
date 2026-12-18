@@ -147,22 +147,22 @@ extension AppControllerRecovery on AppController {
 
     final homeDirPath = await appPath.homeDirPath;
 
-    // Check for Bettbox marker
-    final hasBettboxMarker = archive.files.any(
-      (file) => file.name == '.bettbox_marker',
+    // Check for Nexora/Bettbox backup marker
+    final hasBackupMarker = archive.files.any(
+      (file) => file.name == '.nexora_marker' || file.name == '.bettbox_marker',
     );
 
-    if (hasBettboxMarker) {
-      // Bettbox backup
-      return await _recoveryBettboxBackup(archive, recoveryOption, homeDirPath);
+    if (hasBackupMarker) {
+      // App backup
+      return await _recoveryAppBackup(archive, recoveryOption, homeDirPath);
     } else {
       // Legacy backup
       return await _recoveryLegacyBackup(archive, recoveryOption, homeDirPath);
     }
   }
 
-  /// Restore Bettbox
-  Future<bool> _recoveryBettboxBackup(
+  /// Restore app backup
+  Future<bool> _recoveryAppBackup(
     Archive archive,
     BackupScope recoveryOption,
     String homeDirPath,
@@ -171,11 +171,11 @@ extension AppControllerRecovery on AppController {
     final configs = archive.files
         .where(
           (item) =>
-              item.name.endsWith('.json') && item.name != '.bettbox_marker',
+              item.name.endsWith('.json') && item.name != '.nexora_marker' && item.name != '.bettbox_marker',
         )
         .toList();
     final profileFiles = archive.files.where(
-      (item) => !item.name.endsWith('.json') && item.name != '.bettbox_marker',
+      (item) => !item.name.endsWith('.json') && item.name != '.nexora_marker' && item.name != '.bettbox_marker',
     );
 
     // Find config.json

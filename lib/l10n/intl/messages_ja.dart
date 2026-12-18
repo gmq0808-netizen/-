@@ -20,7 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ja';
 
-  static String m0(log) => "Bettbox(Mihomo)のログを分析:${log}";
+  static String m0(log) => "Nexora(Mihomo)のログを分析:${log}";
 
   static String m1(error) => "自動バックアップに失敗しました：${error}";
 
@@ -678,7 +678,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m15,
     "deleteTunnel": MessageLookupByLibrary.simpleMessage("転送削除"),
     "desc": MessageLookupByLibrary.simpleMessage(
-      "Bettboxは強力で柔軟なMihomoカーネルをベースに深く作り込まれ、より優れたクライアント体験を追求しています。私たちのビジョン：Connecting Open Source and AI, Accelerating Innovation",
+      "Nexoraは強力で柔軟なMihomoカーネルをベースに深く作り込まれ、より優れたクライアント体験を追求しています。私たちのビジョン：Connecting Open Source and AI, Accelerating Innovation",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("宛先アドレス"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage("宛先GeoIP"),
@@ -1193,7 +1193,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "サーバーに接続できません",
     ),
     "iperfFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "他のデバイスから接続できない場合は、システムのファイアウォールで Bettbox コアの受信接続を許可してください。",
+      "他のデバイスから接続できない場合は、システムのファイアウォールで Nexora コアの受信接続を許可してください。",
     ),
     "iperfLostPackets": m44,
     "iperfNoAddress": MessageLookupByLibrary.simpleMessage(
@@ -1217,7 +1217,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "iperfRunning": MessageLookupByLibrary.simpleMessage("テスト中"),
     "iperfScan": MessageLookupByLibrary.simpleMessage("スキャンして接続"),
     "iperfScanHint": MessageLookupByLibrary.simpleMessage(
-      "別のデバイスの Bettbox でスキャンするとワンタップで接続できます",
+      "別のデバイスの Nexora でスキャンするとワンタップで接続できます",
     ),
     "iperfScanInvalid": MessageLookupByLibrary.simpleMessage(
       "iPerf3 の接続用 QR コードではありません",
@@ -1263,7 +1263,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "key": MessageLookupByLibrary.simpleMessage("キー"),
     "lanFirewallTip": MessageLookupByLibrary.simpleMessage(
-      "システムのファイアウォールで許可されるまで、LAN 上のデバイスは Bettbox コアに接続できません。ローカルサブネットのデバイスのみを許可するファイアウォール規則を追加しますか？管理者の承認が必要です。",
+      "システムのファイアウォールで許可されるまで、LAN 上のデバイスは Nexora コアに接続できません。ローカルサブネットのデバイスのみを許可するファイアウォール規則を追加しますか？管理者の承認が必要です。",
     ),
     "lanSharing": MessageLookupByLibrary.simpleMessage("LAN共有"),
     "landingNode": MessageLookupByLibrary.simpleMessage("ランディングノード"),
@@ -1287,7 +1287,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "localBackupDesc": MessageLookupByLibrary.simpleMessage("ローカルにデータをバックアップ"),
     "localFile": MessageLookupByLibrary.simpleMessage("ローカルファイル"),
     "localNetworkPermissionTip": MessageLookupByLibrary.simpleMessage(
-      "LAN 共有には「ローカルネットワーク」権限が必要です。システム設定で Bettbox に許可してください。",
+      "LAN 共有には「ローカルネットワーク」権限が必要です。システム設定で Nexora に許可してください。",
     ),
     "localPing": MessageLookupByLibrary.simpleMessage("ローカル Ping"),
     "localPingAverage": MessageLookupByLibrary.simpleMessage("平均遅延"),

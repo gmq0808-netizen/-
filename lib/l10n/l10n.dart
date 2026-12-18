@@ -1960,10 +1960,10 @@ class AppLocalizations {
     return Intl.message('Slow', name: 'slow', desc: '', args: []);
   }
 
-  /// `Bettbox is deeply crafted on the powerful and flexible Mihomo kernel, dedicated to a superior client experience. Our vision: Connecting Open Source and AI, Accelerating Innovation`
+  /// `Nexora is based on the open-source Bettbox (GPL-3.0) and deeply crafted on the powerful and flexible Mihomo kernel, dedicated to a superior client experience. Our vision: Connecting Open Source and AI, Accelerating Innovation`
   String get desc {
     return Intl.message(
-      'Bettbox is deeply crafted on the powerful and flexible Mihomo kernel, dedicated to a superior client experience. Our vision: Connecting Open Source and AI, Accelerating Innovation',
+      'Nexora is based on the open-source Bettbox (GPL-3.0) and deeply crafted on the powerful and flexible Mihomo kernel, dedicated to a superior client experience. Our vision: Connecting Open Source and AI, Accelerating Innovation',
       name: 'desc',
       desc: '',
       args: [],
@@ -7515,10 +7515,10 @@ class AppLocalizations {
     return Intl.message('Collapse', name: 'collapse', desc: '', args: []);
   }
 
-  /// `Analyze Bettbox (Mihomo) log: {log}`
+  /// `Analyze Nexora (Mihomo) log: {log}`
   String analyzeLogPrompt(Object log) {
     return Intl.message(
-      'Analyze Bettbox (Mihomo) log: $log',
+      'Analyze Nexora (Mihomo) log: $log',
       name: 'analyzeLogPrompt',
       desc: '',
       args: [log],
@@ -9595,10 +9595,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Scan with Bettbox on another device to connect in one tap`
+  /// `Scan with Nexora on another device to connect in one tap`
   String get iperfScanHint {
     return Intl.message(
-      'Scan with Bettbox on another device to connect in one tap',
+      'Scan with Nexora on another device to connect in one tap',
       name: 'iperfScanHint',
       desc: '',
       args: [],
@@ -9660,10 +9660,10 @@ class AppLocalizations {
     );
   }
 
-  /// `If other devices can't connect, allow incoming connections for the Bettbox core in your system firewall.`
+  /// `If other devices can't connect, allow incoming connections for the Nexora core in your system firewall.`
   String get iperfFirewallTip {
     return Intl.message(
-      'If other devices can\'t connect, allow incoming connections for the Bettbox core in your system firewall.',
+      'If other devices can\'t connect, allow incoming connections for the Nexora core in your system firewall.',
       name: 'iperfFirewallTip',
       desc: '',
       args: [],
@@ -12410,20 +12410,20 @@ class AppLocalizations {
     );
   }
 
-  /// `LAN devices can't reach the Bettbox core until the system firewall allows it. Add a firewall rule that only allows devices on the local subnet? Administrator approval is required.`
+  /// `LAN devices can't reach the Nexora core until the system firewall allows it. Add a firewall rule that only allows devices on the local subnet? Administrator approval is required.`
   String get lanFirewallTip {
     return Intl.message(
-      'LAN devices can\'t reach the Bettbox core until the system firewall allows it. Add a firewall rule that only allows devices on the local subnet? Administrator approval is required.',
+      'LAN devices can\'t reach the Nexora core until the system firewall allows it. Add a firewall rule that only allows devices on the local subnet? Administrator approval is required.',
       name: 'lanFirewallTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `LAN proxy requires the Local network permission. Allow it for Bettbox in system settings.`
+  /// `LAN proxy requires the Local network permission. Allow it for Nexora in system settings.`
   String get localNetworkPermissionTip {
     return Intl.message(
-      'LAN proxy requires the Local network permission. Allow it for Bettbox in system settings.',
+      'LAN proxy requires the Local network permission. Allow it for Nexora in system settings.',
       name: 'localNetworkPermissionTip',
       desc: '',
       args: [],

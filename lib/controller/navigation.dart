@@ -76,6 +76,50 @@ extension AppControllerNavigation on AppController {
     });
   }
 
+  static bool _clipboardChecked = false;
+
+  /// On launch, if the clipboard holds a subscription URL that is not
+  /// imported yet, offer to import it in one tap.
+  Future<void> checkClipboardImport() async {
+    if (_clipboardChecked) return;
+    _clipboardChecked = true;
+    try {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final text = data?.text?.trim();
+      if (text == null || text.isEmpty || !text.isUrl) return;
+      final uri = Uri.tryParse(text);
+      if (uri == null || !(uri.isScheme('http') || uri.isScheme('https'))) {
+        return;
+      }
+      final exists = _ref
+          .read(profilesProvider)
+          .any((profile) => profile.url == text);
+      if (exists || !this.context.mounted) return;
+      final primary = Theme.of(this.context).colorScheme.primary;
+      final res = await globalState.showMessage(
+        title: appLocalizations.clipboardImport,
+        message: TextSpan(
+          children: [
+            TextSpan(text: appLocalizations.doYouWantToPass),
+            TextSpan(
+              text: ' $text ',
+              style: TextStyle(
+                color: primary,
+                decoration: TextDecoration.underline,
+                decorationColor: primary,
+              ),
+            ),
+            TextSpan(text: appLocalizations.create),
+          ],
+        ),
+      );
+      if (res != true) return;
+      unawaited(addProfileFormURL(text));
+    } catch (_) {
+      // Clipboard unavailable (e.g. permission); stay silent.
+    }
+  }
+
   Future<bool?> showDisclaimer({bool requireAccept = false}) async {
     final mustAccept =
         requireAccept || !_ref.read(appSettingProvider).disclaimerAccepted;

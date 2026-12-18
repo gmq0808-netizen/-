@@ -106,7 +106,7 @@ class ExternalControl {
       }
     }
 
-    throw StateError('Bettbox is not running');
+    throw StateError('Nexora is not running');
   }
 
   static Future<void> _sendUnixCommand(

@@ -73,6 +73,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="clash" android:host="install-config" />
+                <data android:scheme="nexora" android:host="install-config" />
                 <data android:scheme="clashmeta" android:host="install-config" />
                 <data android:scheme="flclash" android:host="install-config" />
                 <data android:scheme="bettbox" android:host="install-config" />
@@ -102,6 +103,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="clash" android:host="install-config" />
+                <data android:scheme="nexora" android:host="install-config" />
                 <data android:scheme="clashmeta" android:host="install-config" />
                 <data android:scheme="flclash" android:host="install-config" />
                 <data android:scheme="bettbox" android:host="install-config" />
@@ -133,6 +135,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="clash" android:host="install-config" />
+                <data android:scheme="nexora" android:host="install-config" />
                 <data android:scheme="clashmeta" android:host="install-config" />
                 <data android:scheme="flclash" android:host="install-config" />
                 <data android:scheme="bettbox" android:host="install-config" />
